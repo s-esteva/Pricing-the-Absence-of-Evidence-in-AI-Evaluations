@@ -36,10 +36,11 @@ scripts/01_npdb_payments.py        NPDB payouts by severity (preprocessing + ana
 scripts/02_verify_npdb.py          independent re-derivation and sensitivity checks of step 01
 scripts/03_worked_examples.py      Table 1, the three question types, untested system, audit cost, Appendix B
 scripts/04_figure2.py              Figure 2 data and plot
+scripts/figure1.py                 Figure 1 diagram (no data)
 scripts/05_check_paper_numbers.py  checks every printed number (PASS/FAIL)
 scripts/reproduce_all.sh           runs steps 01-05 in order
 results/                   outputs of each step (committed, so every claim can be traced)
-docs/figure1.md            Figure 1 is a diagram with no data (non-code source)
+docs/figure1.md            text of the Figure 1 boxes
 ```
 
 ## Setup
@@ -107,7 +108,7 @@ The last line printed should be `ALL CHECKS PASSED`. Steps can also be run one a
 | Appendix B, Steps 1–5 (medication check, k = 1) | Step 1 U = 0.2920%; Step 2 C = $290,719.74, r × C = $2,616.48; Step 3 estimated $7.64; Step 4 p = 0.648, γ = 1, Uₐ = 0.1500%; Step 5 real-world $3.93, adjustment −$3.34, risk cost $4.30 | `03_worked_examples.py` | `results/worked_examples/appendix_b_steps.md` |
 | Appendix B, Figure 2 paragraph (costs) | $28.80 per test; $3.80 per audited answer; $76,000 per 20,000-answer audit | `03_worked_examples.py` | `results/worked_examples/summary.md` |
 | Figure 2 (k = 1) and the Appendix B note (k = 0.1) | $13.58 / $7.30 / $4.41 / $4.23 (lowest, 10,000 tests) / $4.50; k = 0.1 lowest ≈ $0.51 near 2,000 tests, $1.23 at 30,000 | `04_figure2.py` | `results/figure2/figure2_data.csv`, `figure2.png` |
-| Figure 1 | diagram, no data | (non-code) | `docs/figure1.md` |
+| Figure 1 | diagram, no data | `figure1.py` | `results/figure1/figure1.png` (box text in `docs/figure1.md`) |
 | Every number above | checked against an independent implementation | `05_check_paper_numbers.py` | printed PASS/FAIL |
 
 Notes:
