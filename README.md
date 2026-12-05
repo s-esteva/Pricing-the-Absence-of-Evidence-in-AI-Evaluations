@@ -103,7 +103,7 @@ The last line printed should be `ALL CHECKS PASSED`. Steps can also be run one a
 | §4.1 audit cost ("Starting low") | $76,000 per 20,000-answer audit; under $0.08 per answer at 1M answers | `03_worked_examples.py` | `results/worked_examples/summary.md` |
 | §4.1 reality adjustment example | minimal tester overpays $2.80; $0.28 kept; $0.68 vs. $0.40; standard $0.39 | `03_worked_examples.py` | `results/worked_examples/table1_k0.1.csv` |
 | Table 1, §4.3, abstract, memo (k = 0.1) | $0.68 vs. $0.43 (58% more), all six columns; untested $261.65, then $26.53 after the audit | `03_worked_examples.py` | `results/worked_examples/table1_k0.1.csv` |
-| k = 1 figures in §5 and the memo | $4.30 standard; $46.44 worst case; $2,616.48 untested | `03_worked_examples.py` | `results/worked_examples/table1_k1.csv` |
+| k = 1 figure in §5 | $4.30 standard (medication check) | `03_worked_examples.py` | `results/worked_examples/table1_k1.csv` |
 | §4.3 three question types | k = 0.1: $0.43 medication, $0.51 chart review, $0.19 patient message | `03_worked_examples.py` | `results/worked_examples/three_categories.csv` |
 | Appendix B, Steps 1–5 (medication check, k = 1) | Step 1 U = 0.2920%; Step 2 C = $290,719.74, r × C = $2,616.48; Step 3 estimated $7.64; Step 4 p = 0.648, γ = 1, Uₐ = 0.1500%; Step 5 real-world $3.93, adjustment −$3.34, risk cost $4.30 | `03_worked_examples.py` | `results/worked_examples/appendix_b_steps.md` |
 | Appendix B, Figure 2 paragraph (costs) | $28.80 per test; $3.80 per audited answer; $76,000 per 20,000-answer audit | `03_worked_examples.py` | `results/worked_examples/summary.md` |
