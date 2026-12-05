@@ -1,0 +1,24 @@
+{
+  "record_counts": {
+    "all MMPR records": 538201,
+    "new-format (RECTYPE P)": 287529,
+    "medication-related (ALGNNATR 30)": 14720,
+    "with severity 1-9": 14567
+  },
+  "physician_records": 10747,
+  "payout_means_2026_usd": {
+    "temporary": 159882,
+    "permanent": 608527,
+    "death": 420739
+  },
+  "group_counts": {
+    "temporary": 4307,
+    "permanent": 3727,
+    "death": 5644
+  },
+  "paid_claim_mix": {
+    "temporary": 0.3149,
+    "permanent": 0.2725,
+    "death": 0.4126
+  }
+}

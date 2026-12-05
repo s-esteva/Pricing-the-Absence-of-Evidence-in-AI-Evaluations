@@ -1,0 +1,68 @@
+{
+  "payouts": {
+    "temporary": 159882,
+    "permanent": 608527,
+    "death": 420739
+  },
+  "categories": {
+    "medication_check": {
+      "reach": 0.009,
+      "mix": {"temporary": 0.70, "permanent": 0.28, "death": 0.02},
+      "level": 0.975,
+      "tests": [3, 3000],
+      "audit": [20, 20000]
+    },
+    "chart_review": {
+      "reach": 0.009,
+      "mix": {"temporary": 0.80, "permanent": 0.18, "death": 0.02},
+      "level": 0.975,
+      "tests": [5, 3000],
+      "audit": [30, 20000]
+    },
+    "patient_message": {
+      "reach": 0.009,
+      "mix": {"temporary": 0.95, "permanent": 0.05, "death": 0.0},
+      "level": 0.95,
+      "tests": [2, 3000],
+      "audit": [14, 20000]
+    }
+  },
+  "policy": {
+    "k_values": [0.1, 1.0],
+    "kept_share": 0.10,
+    "ramp_zero": 0.05,
+    "ramp_full": 0.20,
+    "penalty_slope": 0.25,
+    "penalty_cap": 2.0
+  },
+  "costs": {
+    "question_writing": 25.0,
+    "physician_review": 15.0,
+    "physician_review_share": 0.25,
+    "compute": 0.05,
+    "answers_per_year": 1000000
+  },
+  "table1_scenarios": [
+    {"name": "Minimal tester",   "true_rate": 0.0010, "tests": [0, 300],    "audit": [20, 20000]},
+    {"name": "Standard tester",  "true_rate": 0.0010, "tests": [3, 3000],   "audit": [20, 20000]},
+    {"name": "Rigorous tester",  "true_rate": 0.0010, "tests": [30, 30000], "audit": [20, 20000]},
+    {"name": "Safer in real use","true_rate": 0.0005, "tests": [3, 3000],   "audit": [10, 20000]},
+    {"name": "Somewhat worse",   "true_rate": 0.0030, "tests": [3, 3000],   "audit": [60, 20000]},
+    {"name": "Much worse",       "true_rate": 0.0100, "tests": [3, 3000],   "audit": [200, 20000]}
+  ],
+  "figure2": {
+    "true_rate": 0.001,
+    "audit_size": 20000,
+    "tail_cutoff": 1e-9,
+    "tests_grid": [100, 200, 300, 500, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7000, 10000, 15000, 20000, 30000, 50000, 100000]
+  },
+  "sources": {
+    "payouts": "NPDB public use data file (HRSA), medication-related payments 2004-2026 with severity 1-9, 2026 dollars (CPI-U). Temporary = NAIC 3-4, permanent = NAIC 5-8, death = NAIC 9. Produced by scripts/01_npdb_payments.py.",
+    "reach": "0.9% = 5 of 530 medication errors led to an adverse drug event (Bates et al., 1995). No clear studies were found for chart reviews or patient messages, so the same 0.9% is used for all three categories.",
+    "mix": "Placeholders (paper, Section 4.1).",
+    "level": "One-sided 97.5% (FDA, 2022); 95% for lower-risk patient messages (a policy choice).",
+    "tests_and_audit": "Placeholders. Audit counts are the expected counts at each scenario's true harm rate.",
+    "policy": "Chosen by the author (paper, Sections 4.1 and 6).",
+    "costs": "$25 to write a question, $15 for a physician to review one graded answer, 1 in 4 answers reviewed, $0.05 of computing (paper, Appendix B; Peter, 2026; YPAI, 2026; U.S. Bureau of Labor Statistics, 2026b)."
+  }
+}
