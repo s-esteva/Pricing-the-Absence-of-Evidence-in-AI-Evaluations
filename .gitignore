@@ -1,0 +1,9 @@
+# Raw NPDB file: covered by the NPDB Data Use Agreement, never commit it
+data/raw/*
+!data/raw/README.md
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
