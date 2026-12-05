@@ -42,7 +42,7 @@ ROWS = [
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    W, H = 6.5, 2.82                      # inches; matches the paper's 6.5-inch text width
+    W, H = 6.5, 2.18                      # inches; matches the paper's 6.5-inch text width
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
@@ -50,28 +50,31 @@ def main():
     ax.axis("off")
     ink, grey, edge = "#1f2937", "#4b5563", "#9ca3af"
 
-    ax.text(0.05, H - 0.14, "Figure 1. Who does what: before launch, in use, and after the audit",
+    ax.text(0.05, H - 0.13, "Figure 1. Who does what: before launch, in use, and after the audit",
             fontsize=9, fontweight="bold", color=ink, va="center")
-    ax.text(0.05, H - 0.36, "A government agency sets k, L and the risk categories, licenses every third party, "
+    ax.text(0.05, H - 0.33, "A government agency sets k, L and the risk categories, licenses every third party, "
             "and runs the fund.", fontsize=7.2, color=grey, va="center")
 
-    left, gap, bw, bh = 0.05, 0.16, (W - 0.10 - 3 * 0.16) / 4, 0.50
-    row_top = [H - 0.58, H - 1.32, H - 2.06]
-    for (label, boxes), top in zip(ROWS, row_top):
-        ax.text(left, top, label, fontsize=7.2, fontweight="bold", color=grey, va="center")
-        y = top - 0.12 - bh
+    label_w, gap, bh, pitch = 0.92, 0.12, 0.5, 0.58
+    left = 0.05 + label_w
+    bw = (W - 0.05 - left - 3 * gap) / 4
+    row_labels = ["Before launch\n(developer)", "In use", "After the audit\n(government)"]
+    for r, ((_, boxes), label) in enumerate(zip(ROWS, row_labels)):
+        y = H - 0.48 - bh - r * pitch
+        ax.text(0.05, y + bh / 2, label, fontsize=7.2, fontweight="bold", color=grey, va="center",
+                linespacing=1.1)
         for i, (letter, title, body) in enumerate(boxes):
             x = left + i * (bw + gap)
             ax.add_patch(FancyBboxPatch((x, y), bw, bh, boxstyle="round,pad=0,rounding_size=0.05",
                                         fc="white", ec=edge, lw=0.8))
             ax.text(x + 0.05, y + bh - 0.09, letter, fontsize=6, fontweight="bold", color=grey, va="center")
-            ax.text(x + bw / 2 + 0.05, y + bh - 0.13, title, fontsize=7.6, fontweight="bold", color=ink,
+            ax.text(x + bw / 2 + 0.04, y + bh - 0.13, title, fontsize=7.4, fontweight="bold", color=ink,
                     ha="center", va="center")
-            ax.text(x + bw / 2, y + 0.18, body, fontsize=6.6, color=grey, ha="center", va="center",
+            ax.text(x + bw / 2, y + 0.18, body, fontsize=6.4, color=grey, ha="center", va="center",
                     linespacing=1.15)
             if i < 3:
-                ax.add_patch(FancyArrowPatch((x + bw + 0.02, y + bh / 2), (x + bw + gap - 0.02, y + bh / 2),
-                                             arrowstyle="-|>", mutation_scale=7, lw=0.8, color=edge))
+                ax.add_patch(FancyArrowPatch((x + bw + 0.01, y + bh / 2), (x + bw + gap - 0.01, y + bh / 2),
+                                             arrowstyle="-|>", mutation_scale=6, lw=0.8, color=edge))
     fig.savefig(OUT / "figure1.png", dpi=300)
     print(f"saved {OUT / 'figure1.png'}")
     return 0
