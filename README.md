@@ -1,5 +1,9 @@
 # Pricing the Absence of Evidence in AI Evaluations: code
 
+Reproduction pipeline for "Pricing the Absence of Evidence in AI Evaluations" (SPARK: Score, Price, Audit,
+Recalibrate, Knowledge). One command rebuilds every computed number, table and figure in the paper and checks
+them against the printed values.
+
 Code for the CS 283 / COMM 252A (Stanford, Fall 2026) final paper "Pricing the Absence of Evidence in AI
 Evaluations" by Sebastian Esteva. The paper proposes SPARK, a per-answer tax on clinical AI. Each answer pays
 U × r × C × k:
@@ -100,7 +104,8 @@ The last line printed should be `ALL CHECKS PASSED`. Steps can also be run one a
 | Table 1, §4.3, abstract, memo (k = 0.1) | $0.68 vs. $0.43 (58% more), all six columns; untested $261.65, then $26.53 after the audit | `03_worked_examples.py` | `results/worked_examples/table1_k0.1.csv` |
 | k = 1 figures in §5 and the memo | $4.30 standard; $46.44 worst case; $2,616.48 untested | `03_worked_examples.py` | `results/worked_examples/table1_k1.csv` |
 | §4.3 three question types | k = 0.1: $0.43 medication, $0.51 chart review, $0.19 patient message | `03_worked_examples.py` | `results/worked_examples/three_categories.csv` |
-| Appendix B steps (k = 1) | U = 0.2920%; $7.64; p = 0.648, γ = 1; Uₐ = 0.1500%; $3.93; −$3.34; $4.30 | `03_worked_examples.py` | `results/worked_examples/appendix_b_steps.md` |
+| Appendix B, Steps 1–5 (medication check, k = 1) | Step 1 U = 0.2920%; Step 2 C = $290,719.74, r × C = $2,616.48; Step 3 estimated $7.64; Step 4 p = 0.648, γ = 1, Uₐ = 0.1500%; Step 5 real-world $3.93, adjustment −$3.34, risk cost $4.30 | `03_worked_examples.py` | `results/worked_examples/appendix_b_steps.md` |
+| Appendix B, Figure 2 paragraph (costs) | $28.80 per test; $3.80 per audited answer; $76,000 per 20,000-answer audit | `03_worked_examples.py` | `results/worked_examples/summary.md` |
 | Figure 2 (k = 1) and the Appendix B note (k = 0.1) | $13.58 / $7.30 / $4.41 / $4.23 (lowest, 10,000 tests) / $4.50; k = 0.1 lowest ≈ $0.51 near 2,000 tests, $1.23 at 30,000 | `04_figure2.py` | `results/figure2/figure2_data.csv`, `figure2.png` |
 | Figure 1 | diagram, no data | (non-code) | `docs/figure1.md` |
 | Every number above | checked against an independent implementation | `05_check_paper_numbers.py` | printed PASS/FAIL |
